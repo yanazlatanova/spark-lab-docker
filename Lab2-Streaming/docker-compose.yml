@@ -1,0 +1,51 @@
+services:
+  # Netcat service - Acts as the data source for streaming
+  netcat:
+    image: alpine:latest
+    container_name: netcat-source
+    hostname: netcat
+    command: sh -c "apk add --no-cache busybox-extras && nc -ll -p 9999"
+    ports:
+      - "9999:9999"
+    networks:
+      - spark-network
+    stdin_open: true
+    tty: true
+
+  spark-master:
+    build: .
+    container_name: spark-master-lab2
+    hostname: spark-master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./scripts:/opt/spark/work-dir
+      - ./output:/opt/spark/output
+    environment:
+      - SPARK_MODE=master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "0.0.0.0", "--port", "7077", "--webui-port", "8080"]
+    networks:
+      - spark-network
+    depends_on:
+      - netcat
+
+  spark-worker:
+    build: .
+    container_name: spark-worker-lab2
+    hostname: spark-worker
+    depends_on:
+      - spark-master
+    volumes:
+      - ./scripts:/opt/spark/work-dir
+      - ./output:/opt/spark/output
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    networks:
+      - spark-network
+
+networks:
+  spark-network:
+    driver: bridge
