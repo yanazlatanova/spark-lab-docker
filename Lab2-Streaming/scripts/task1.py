@@ -3,7 +3,7 @@ from pyspark.sql.functions import explode, split
 
 # Create a SparkSession
 spark = SparkSession.builder \
-.appName("UpdateModeExample") \
+.appName("CompleteModeExample") \
 .getOrCreate()
 
 # Set log level to reduce console output
@@ -15,16 +15,14 @@ streamingInputDF = spark.readStream \
 .option("host", "netcat") \
 .option("port", 9999) \
 .load()
-
 # Tokenize each line into words and count them
 words = streamingInputDF.select(explode(split(streamingInputDF.value, " ")).alias("word"))
 wordCounts = words.groupBy("word").count()
-# Define the Output Sink (Console) with "update" output mode
+# Define the Output Sink (Console) with "complete" output mode
 query = wordCounts \
 .writeStream \
-.outputMode("update") \
+.outputMode("complete") \
 .format("console") \
 .start()
-
 # Start and Await Termination
 query.awaitTermination()
