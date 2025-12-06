@@ -1,8 +1,9 @@
 from pyspark.sql import SparkSession
+from pyspark.sql.functions import explode, split
 
 # Create a SparkSession
 spark = SparkSession.builder \
-.appName("SimpleStructuredStreaming") \
+.appName("UpdateModeExample") \
 .getOrCreate()
 
 # Set log level to reduce console output
@@ -15,10 +16,13 @@ streamingInputDF = spark.readStream \
 .option("port", 9999) \
 .load()
 
-# Define the Output Sink (Console) with "append" output mode
-query = streamingInputDF \
+# Tokenize each line into words and count them
+words = streamingInputDF.select(explode(split(streamingInputDF.value, " ")).alias("word"))
+wordCounts = words.groupBy("word").count()
+# Define the Output Sink (Console) with "update" output mode
+query = wordCounts \
 .writeStream \
-.outputMode("append") \
+.outputMode("update") \
 .format("console") \
 .start()
 
