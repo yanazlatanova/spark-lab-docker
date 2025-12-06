@@ -4,13 +4,14 @@ services:
     image: alpine:latest
     container_name: netcat-source
     hostname: netcat
-    command: sh -c "apk add --no-cache busybox-extras && while true; do nc -ll -p 9999; done"
+    command: sh -c "apk add --no-cache netcat-openbsd && while true; do nc -l -p 9999; done"
     ports:
       - "9999:9999"
     networks:
       - spark-network
     stdin_open: true
     tty: true
+    restart: unless-stopped
 
   spark-master:
     build: .
