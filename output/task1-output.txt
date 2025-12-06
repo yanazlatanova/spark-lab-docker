@@ -1,0 +1,174 @@
+
+=== TASK 1 ===
+
+ First 10 rows:
++--------------------+--------+-----+--------+
+|        product_name|category|price|quantity|
++--------------------+--------+-----+--------+
+|             Ulysses|    Book|23.17|      16|
+|               Apple|   Fruit| 2.34|       8|
+|           Pineapple|   Fruit| 2.57|       1|
+|               Apple|   Fruit| 2.43|       6|
+|To Kill a Mocking...|    Book|24.14|      19|
+|To Kill a Mocking...|    Book|11.18|      11|
+|          Watermelon|   Fruit| 3.35|      15|
+| Pride and Prejudice|    Book|24.99|       3|
+|To Kill a Mocking...|    Book|21.82|      17|
+|           Moby Dick|    Book|14.83|      20|
++--------------------+--------+-----+--------+
+only showing top 10 rows
+
+ Schema:
+root
+ |-- product_name: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- price: float (nullable = true)
+ |-- quantity: integer (nullable = true)
+
+
+ Product names and prices:
++--------------------+-----+
+|        product_name|price|
++--------------------+-----+
+|             Ulysses|23.17|
+|               Apple| 2.34|
+|           Pineapple| 2.57|
+|               Apple| 2.43|
+|To Kill a Mocking...|24.14|
+|To Kill a Mocking...|11.18|
+|          Watermelon| 3.35|
+| Pride and Prejudice|24.99|
+|To Kill a Mocking...|21.82|
+|           Moby Dick|14.83|
++--------------------+-----+
+only showing top 10 rows
+
+ Products above $2:
++--------------------+--------+-----+--------+
+|        product_name|category|price|quantity|
++--------------------+--------+-----+--------+
+|             Ulysses|    Book|23.17|      16|
+|               Apple|   Fruit| 2.34|       8|
+|           Pineapple|   Fruit| 2.57|       1|
+|               Apple|   Fruit| 2.43|       6|
+|To Kill a Mocking...|    Book|24.14|      19|
+|To Kill a Mocking...|    Book|11.18|      11|
+|          Watermelon|   Fruit| 3.35|      15|
+| Pride and Prejudice|    Book|24.99|       3|
+|To Kill a Mocking...|    Book|21.82|      17|
+|           Moby Dick|    Book|14.83|      20|
+| Pride and Prejudice|    Book| 5.03|      16|
+|           Jane Eyre|    Book| 20.4|       8|
+|           Moby Dick|    Book| 5.55|      20|
+|         Don Quixote|    Book|19.75|      17|
+|          Watermelon|   Fruit| 2.31|       9|
+|              Hamlet|    Book| 18.2|      12|
+|               Mango|   Fruit|  4.1|       7|
+|                1984|    Book|16.75|      14|
+|       War and Peace|    Book| 22.5|       9|
+|              Orange|   Fruit| 3.05|      13|
++--------------------+--------+-----+--------+
+only showing top 20 rows
+
+ Count by category:
++--------+-----+
+|category|count|
++--------+-----+
+|    Book|   15|
+|   Fruit|   10|
++--------+-----+
+
+
+ Average price:
++--------------------+------------------+
+|        product_name|        avg(price)|
++--------------------+------------------+
+|             Ulysses|23.170000076293945|
+|               Apple| 2.384999990463257|
+|           Pineapple| 2.569999933242798|
+|To Kill a Mocking...|19.046666463216145|
+|          Watermelon|2.8299999237060547|
+| Pride and Prejudice|13.173333326975504|
+|           Moby Dick|10.190000057220459|
+|           Jane Eyre|20.399999618530273|
+|         Don Quixote|             19.75|
+|              Hamlet|18.200000762939453|
+|                1984|             16.75|
+|               Mango| 4.099999904632568|
+|          Strawberry| 1.899999976158142|
+|       War and Peace|              22.5|
+|              Orange| 3.049999952316284|
+|    The Great Gatsby|12.300000190734863|
+|               Peach| 2.799999952316284|
+|              Grapes|2.5999999046325684|
++--------------------+------------------+
+
+
+7. With 10% discount:
++--------------------+--------+-----+--------+-------------------+
+|        product_name|category|price|quantity|   discounted_price|
++--------------------+--------+-----+--------+-------------------+
+|             Ulysses|    Book|23.17|      16| 2.3170000076293946|
+|               Apple|   Fruit| 2.34|       8|0.23399999141693117|
+|           Pineapple|   Fruit| 2.57|       1| 0.2569999933242798|
+|               Apple|   Fruit| 2.43|       6|0.24300000667572022|
+|To Kill a Mocking...|    Book|24.14|      19|  2.413999938964844|
+|To Kill a Mocking...|    Book|11.18|      11| 1.1180000305175781|
+|          Watermelon|   Fruit| 3.35|      15|0.33499999046325685|
+| Pride and Prejudice|    Book|24.99|       3| 2.4989999771118168|
+|To Kill a Mocking...|    Book|21.82|      17|  2.181999969482422|
+|           Moby Dick|    Book|14.83|      20| 1.4829999923706056|
+| Pride and Prejudice|    Book| 5.03|      16|  0.503000020980835|
+|           Jane Eyre|    Book| 20.4|       8| 2.0399999618530273|
+|           Moby Dick|    Book| 5.55|      20| 0.5550000190734864|
+|         Don Quixote|    Book|19.75|      17|              1.975|
+|          Watermelon|   Fruit| 2.31|       9|0.23099999427795412|
+|              Hamlet|    Book| 18.2|      12| 1.8200000762939454|
+|               Mango|   Fruit|  4.1|       7|0.40999999046325686|
+|                1984|    Book|16.75|      14|              1.675|
+|          Strawberry|   Fruit|  1.9|      25| 0.1899999976158142|
+|       War and Peace|    Book| 22.5|       9|               2.25|
++--------------------+--------+-----+--------+-------------------+
+only showing top 20 rows
+
+ Total products (SQL):
++-----+
+|total|
++-----+
+|   25|
++-----+
+
+
+9. Sales by category (SQL):
++--------+------------------+-----+
+|category|       total_sales|count|
++--------+------------------+-----+
+|    Book|3211.2000007629395|   15|
+|   Fruit| 300.3599935770035|   10|
++--------+------------------+-----+
+
+
+ Product frequency (SQL):
++--------------------+---------+
+|        product_name|frequency|
++--------------------+---------+
+|To Kill a Mocking...|        3|
+| Pride and Prejudice|        3|
+|               Apple|        2|
+|          Watermelon|        2|
+|           Moby Dick|        2|
+|             Ulysses|        1|
+|           Pineapple|        1|
+|           Jane Eyre|        1|
+|         Don Quixote|        1|
+|              Hamlet|        1|
+|                1984|        1|
+|               Mango|        1|
+|          Strawberry|        1|
+|       War and Peace|        1|
+|              Orange|        1|
+|    The Great Gatsby|        1|
+|               Peach|        1|
+|              Grapes|        1|
++--------------------+---------+
+
